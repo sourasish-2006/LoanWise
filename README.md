@@ -316,10 +316,11 @@ This repository includes a `render.yaml` Blueprint.
 
 ## 11. Repository & Live Deployment URLs
 
-- **GitHub Repository**: `https://github.com/sourasish-2006/LoanWise` *(pending repository creation & push)*
-- **Vercel Frontend URL**: *Pending deployment*
-- **Render Backend URL**: *Pending deployment*
-- **Swagger API Docs**: *Pending deployment* (`/docs` on the Render backend URL)
+- **GitHub Repository**: [https://github.com/sourasish-2006/LoanWise](https://github.com/sourasish-2006/LoanWise)
+- **Vercel Frontend URL**: [https://loan-wise-seven.vercel.app](https://loan-wise-seven.vercel.app)
+- **Render Backend URL**: [https://loanwise-4ev8.onrender.com](https://loanwise-4ev8.onrender.com)
+- **Health Check Endpoint**: [https://loanwise-4ev8.onrender.com/health](https://loanwise-4ev8.onrender.com/health)
+- **Swagger API Docs**: [https://loanwise-4ev8.onrender.com/docs](https://loanwise-4ev8.onrender.com/docs)
 
 ---
 
