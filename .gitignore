@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables & secrets (keep .env.example templates)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+*.pem
+*.key
+
+# Machine Learning
+# Required deployment artifacts in ml/models/ (*.joblib and model_config.json)
+# are intentionally versioned so Render can load the trained pipeline directly.
+ml/models/*.pkl
+
+# Next.js / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+frontend/coverage/
+*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Stray scaffold directory (excluded until reviewed/cleaned)
+backend/frontend/
+
+# Database (never commit local SQLite databases)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Editors / OS / Local tooling
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.github/modernize/.runtime/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

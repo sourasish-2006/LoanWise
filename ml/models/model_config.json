@@ -1,0 +1,12 @@
+{
+    "threshold": 0.25000000000000006,
+    "positive_class": "Historical Approval",
+    "target_mapping": {
+        "N": 0,
+        "Y": 1
+    },
+    "model_type": "Random Forest",
+    "calibration": "sigmoid",
+    "purpose": "Educational historical approval classification",
+    "not_for_real_lending": true
+}

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: loanwise-backend
+    runtime: python
+    # Note: Free plan uses an ephemeral filesystem — SQLite records reset on restart/redeploy.
+    # For persistent SQLite storage, upgrade to plan: starter and uncomment the disk block below,
+    # or migrate to a managed PostgreSQL database.
+    plan: free
+    region: oregon
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
+    startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        # Set this in the Render dashboard to your deployed Vercel URL (no trailing slash),
+        # e.g. https://loanwise.vercel.app
+        sync: false
+      - key: DATABASE_PATH
+        # Change to /var/data/loanwise.db when using a Render persistent disk.
+        value: backend/data/loanwise.db
+    # disk:
+    #   name: loanwise-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
