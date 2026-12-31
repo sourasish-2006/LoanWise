@@ -27,7 +27,7 @@ export default function Home() {
     setHistoryLoading(true);
     try {
       const data = await getApplicationHistory();
-      setHistory(data);
+      setHistory(data.applications);
     } catch {
       // Backend may be offline while viewing UI; form submission surfaces actionable error.
     } finally {
@@ -55,13 +55,13 @@ export default function Home() {
     }
   }
 
-  const approvedCount = history.filter((item) => item.approved).length;
+  const approvedCount = history.filter((item) => item.prediction === "Approved").length;
   const approvalRate = history.length
     ? `${Math.round((approvedCount / history.length) * 100)}%`
     : "0%";
   const avgConfidence = history.length
     ? `${Math.round(
-        (history.reduce((sum, item) => sum + item.probability, 0) / history.length) *
+        (history.reduce((sum, item) => sum + item.approval_probability, 0) / history.length) *
           100
       )}%`
     : "0%";
@@ -161,7 +161,7 @@ export default function Home() {
             {historyLoading ? (
               <LoadingSpinner label="Loading screening history..." />
             ) : (
-              <ApplicationHistory items={history} />
+              <ApplicationHistory records={history} loading={historyLoading} />
             )}
           </section>
         </main>
